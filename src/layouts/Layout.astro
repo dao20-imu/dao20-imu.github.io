@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = '手抓饼民间学术讨论班 · The DAO20 Shouzhuabing Seminar',
-  description = '内蒙古大学 2021 级数理基础科学 · DAO20 民间学术讨论班官方网站（只要能加就行，不必和数学相关）',
+  title = 'ICS 2027 · 第一届国际手抓饼大会 | International Congress of Shouzhuabing',
+  description = 'ICS 2027 · International Congress of Shouzhuabing — Convened by DAO20 Collective under the spiritual auspices of IMU. 只要能加就行，不必和数学相关。',
 } = Astro.props;
 ---
 
@@ -24,7 +24,7 @@ const {
     <script is:inline>
       (function () {
         try {
-          var saved = localStorage.getItem('dao20-lang');
+          var saved = localStorage.getItem('ics-dao20-lang');
           if (saved === 'en' || saved === 'zh') {
             document.documentElement.setAttribute('data-lang', saved);
             document.documentElement.setAttribute('lang', saved === 'en' ? 'en' : 'zh-CN');
