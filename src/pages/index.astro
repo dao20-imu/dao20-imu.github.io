@@ -12,15 +12,21 @@ const renderMath = (tex: string, displayMode = true) =>
   });
 
 const axiomMath = renderMath(
-  String.raw`\forall\, \tau \in \mathcal{U}_{\mathrm{topics}},\qquad \mathrm{Shouzhuabing} \oplus \tau \in \mathrm{ICS}_{2027}`
+  String.raw`\forall\, \tau \in \mathcal{U}_{\mathrm{topics}},\quad \mathrm{Shouzhuabing} \oplus \tau \in \mathrm{ICS}_{2027}`
 );
 
 const theoremMath = renderMath(
-  String.raw`\mathrm{ICS}_{\mathrm{online}} \not\cong \mathrm{ICS}_{\mathrm{offline}} \quad \text{since} \quad \dim\!\big(\mathrm{Banquet}_{\mathrm{online}}\big) = 0.`
+  String.raw`\begin{gathered}
+\mathrm{ICS}_{\mathrm{online}} \not\cong \mathrm{ICS}_{\mathrm{offline}} \\[4pt]
+\text{since}\quad \dim\!\big(\mathrm{Banquet}_{\mathrm{online}}\big) = 0.
+\end{gathered}`
 );
 
 const corollaryMath = renderMath(
-  String.raw`\mathrm{IMU}_{\mathrm{Union}} \simeq_{\mathrm{spirit}} \mathrm{IMU}_{\mathrm{Steppe}} \implies \dim(\mathrm{Ambition}) = \infty,\; \mathrm{Budget} \approx 0.`
+  String.raw`\begin{gathered}
+\mathrm{IMU}_{\mathrm{Union}} \simeq_{\mathrm{spirit}} \mathrm{IMU}_{\mathrm{Steppe}} \\[4pt]
+\Longrightarrow\quad \dim(\mathrm{Ambition}) = \infty,\quad \mathrm{Budget} \approx 0.
+\end{gathered}`
 );
 
 const repoUrl = 'https://github.com/dao20-imu/dao20-imu.github.io';
