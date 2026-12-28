@@ -26,6 +26,81 @@ const corollaryMath = renderMath(
 const repoUrl = 'https://github.com/dao20-imu/dao20-imu.github.io';
 const issueSubmitUrl = `${repoUrl}/issues/new?template=talk-submission.yml`;
 
+const founders = [
+  {
+    id: 'DAO20-01',
+    nameZh: '高雨涵（韩博）',
+    nameEn: 'Gao Yuhan (Dr. Han)',
+    roleZh: '联合创始人 · 会议最大赞助商 & 神秘会场总管',
+    roleEn: 'Co-Founder · Chief Patron & Venue Sponsor',
+    patron: true,
+  },
+  {
+    id: 'DAO20-02',
+    nameZh: 'suki',
+    nameEn: 'suki',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+  {
+    id: 'DAO20-03',
+    nameZh: '倒影年华',
+    nameEn: '倒影年华',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+  {
+    id: 'DAO20-04',
+    nameZh: 'cy-caep',
+    nameEn: 'cy-caep',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+  {
+    id: 'DAO20-05',
+    nameZh: 'cy-dut',
+    nameEn: 'cy-dut',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+  {
+    id: 'DAO20-06',
+    nameZh: '良子',
+    nameEn: '良子',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+  {
+    id: 'DAO20-07',
+    nameZh: '卢老爷',
+    nameEn: '卢老爷',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+  {
+    id: 'DAO20-08',
+    nameZh: '王总',
+    nameEn: '王总',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+  {
+    id: 'DAO20-09',
+    nameZh: '姚师傅',
+    nameEn: '姚师傅',
+    roleZh: 'DAO20 联合创始人',
+    roleEn: 'DAO20 Founding Fellow',
+    patron: false,
+  },
+];
+
 const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
   title     = {Proceedings of the 1st International Congress of Shouzhuabing (ICS 2027)},
   subtitle  = {Free Additive Studies: Anything Can Be Added, Need Not Be Mathematical},
@@ -273,16 +348,16 @@ const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
 
           <div class="committee-card">
             <div class="committee-role">
-              <span class="zh-only">场地与后勤委员会 / Local Organizing Committee</span>
-              <span class="en-only">Local Organizing Committee</span>
+              <span class="zh-only">最大赞助商与会场委员会 / Chief Patron &amp; Venue</span>
+              <span class="en-only">Chief Patron &amp; Local Organizing</span>
             </div>
             <h3 class="committee-name">
-              <span class="zh-only">韩博及神秘会议室协调组</span>
-              <span class="en-only">Dr. Han &amp; Venue Operations</span>
+              <span class="zh-only">高雨涵（韩博）</span>
+              <span class="en-only">Gao Yuhan (Dr. Han)</span>
             </h3>
             <p class="committee-desc">
-              <span class="zh-only">负责神秘会议室潜入路线规划、线上推流及饭局选址勘察。</span>
-              <span class="en-only">Overseeing classified conference room access, streaming, and banquet reconnaissance.</span>
+              <span class="zh-only">会议最大赞助商；负责神秘会议室潜入路线规划及核心资源协调。</span>
+              <span class="en-only">Chief Patron of ICS 2027; overseeing classified conference hall access and key logistics.</span>
             </p>
           </div>
 
@@ -300,6 +375,37 @@ const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
               <span class="en-only">Sole review criterion: if it can be added to a Shouzhuabing, it is accepted.</span>
             </p>
           </div>
+        </div>
+      </div>
+
+      <!-- Founding Council 3x3 Roster -->
+      <div class="founders-block">
+        <div class="founders-header">
+          <h3 class="founders-title">
+            <span class="zh-only">DAO20 创始成员名录（Founding Council）</span>
+            <span class="en-only">DAO20 Founding Council</span>
+          </h3>
+          <span class="founders-sub">9 FOUNDING FELLOWS · MATRIX 3 × 3</span>
+        </div>
+
+        <div class="founders-grid">
+          {
+            founders.map((member) => (
+              <div class={`founder-card${member.patron ? ' patron' : ''}`}>
+                <div class="founder-top">
+                  <span class="founder-name">
+                    <span class="zh-only">{member.nameZh}</span>
+                    <span class="en-only">{member.nameEn}</span>
+                  </span>
+                  <span class="founder-id">{member.id}</span>
+                </div>
+                <div class="founder-role">
+                  <span class="zh-only">{member.roleZh}</span>
+                  <span class="en-only">{member.roleEn}</span>
+                </div>
+              </div>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -651,8 +757,8 @@ const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
                 <span class="en-only">Primary Venue</span>
               </td>
               <td>
-                <span class="zh-only"><strong>神秘内部会议室</strong>（特别致谢韩博提供场地可行性方案；准确坐标会前私发）。</span>
-                <span class="en-only"><strong>Classified Conference Room</strong> (special thanks to Dr. Han; exact coordinates shared privately).</span>
+                <span class="zh-only"><strong>神秘内部会议室</strong>（特别致谢会议最大赞助商<strong>高雨涵（韩博）</strong>提供场地可行性方案；准确坐标会前私发）。</span>
+                <span class="en-only"><strong>Classified Conference Room</strong> (special thanks to Chief Patron <strong>Gao Yuhan (Dr. Han)</strong>; exact coordinates shared privately).</span>
               </td>
             </tr>
             <tr>
