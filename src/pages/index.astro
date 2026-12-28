@@ -20,7 +20,7 @@ const theoremMath = renderMath(
 );
 
 const corollaryMath = renderMath(
-  String.raw`\mathrm{IMU}_{\mathrm{Union}} \;\simeq_{\mathrm{spirit}}\; \mathrm{IMU}_{\mathrm{Steppe}} \;\Longrightarrow\; \dim(\mathrm{Ambition}) = \infty,\;\; \mathrm{Budget} \approx 0.`
+  String.raw`\mathrm{IMU}_{\mathrm{Union}} \simeq_{\mathrm{spirit}} \mathrm{IMU}_{\mathrm{Steppe}} \implies \dim(\mathrm{Ambition}) = \infty,\; \mathrm{Budget} \approx 0.`
 );
 
 const repoUrl = 'https://github.com/dao20-imu/dao20-imu.github.io';
@@ -163,11 +163,40 @@ const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
         <a class="nav-cta" href={issueSubmitUrl} target="_blank" rel="noopener noreferrer">
-          <span class="zh-only">提交报告</span>
-          <span class="en-only">Submit Talk</span>
+          <span class="zh-only">投稿</span>
+          <span class="en-only">Submit</span>
         </a>
       </div>
     </div>
+
+    <nav class="mobile-nav" aria-label="Mobile section navigation">
+      <div class="mobile-nav-inner">
+        <a href="#about">
+          <span class="zh-only">关于</span>
+          <span class="en-only">About</span>
+        </a>
+        <a href="#axioms">
+          <span class="zh-only">公理宪章</span>
+          <span class="en-only">Charter</span>
+        </a>
+        <a href="#program">
+          <span class="zh-only">科学日程</span>
+          <span class="en-only">Program</span>
+        </a>
+        <a href="#prizes">
+          <span class="zh-only">大会奖项</span>
+          <span class="en-only">Prizes</span>
+        </a>
+        <a href="#venue">
+          <span class="zh-only">会场资助</span>
+          <span class="en-only">Venue</span>
+        </a>
+        <a href="#archive">
+          <span class="zh-only">文集归档</span>
+          <span class="en-only">Archive</span>
+        </a>
+      </div>
+    </nav>
   </header>
 
   <!-- Full-Width Ceremonial ICM Hero -->
@@ -490,17 +519,33 @@ const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
         </div>
 
         <figure class="charter-figure">
-          <img
-            src="/images/linear-algebra-shouzhuabing.jpg"
-            alt="什么是线性代数九宫格分类图：手抓饼难道不是线性代数吗"
-            loading="lazy"
-          />
+          <button
+            type="button"
+            class="charter-trigger"
+            id="open-charter-hd"
+            aria-label="点击查看高清重制宪章图 / Open HD Vector Charter Diagram"
+          >
+            <img
+              class="charter-img-blur"
+              src="/images/linear-algebra-shouzhuabing.jpg"
+              alt="什么是线性代数九宫格分类图（原版包浆图）"
+              loading="lazy"
+            />
+            <span class="charter-hd-bar">
+              <span>
+                <span aria-hidden="true">⊕ </span>
+                <span class="zh-only">点击查看高清矢量重制版</span>
+                <span class="en-only">Click to View HD Vector Edition</span>
+              </span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </button>
           <figcaption>
             <span class="zh-only">
-              <strong>图 1（大会官方宪章图）.</strong> 线性代数分类学九宫格：形式自由主义（只要能加就行）× 内容自由主义（不必和数学相关）= 手抓饼。
+              <strong>图 1（大会官方宪章图 · 原版档案）.</strong> 线性代数分类学九宫格：形式自由主义（只要能加就行）× 内容自由主义（不必和数学相关）= 手抓饼。点击可打开<strong>高清矢量重制版</strong>。
             </span>
             <span class="en-only">
-              <strong>Figure 1 (Official Charter Diagram).</strong> Taxonomic alignment chart of Linear Algebra: Formal Liberalism × Content Liberalism = Shouzhuabing.
+              <strong>Figure 1 (Official Charter Diagram · Archival Original).</strong> Taxonomic alignment chart of Linear Algebra: Formal Liberalism × Content Liberalism = Shouzhuabing. Click to open the <strong>HD Vector Edition</strong>.
             </span>
           </figcaption>
         </figure>
@@ -975,6 +1020,61 @@ const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
     </div>
   </footer>
 
+  <!-- HD Charter Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="charter-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="ICS 2027 高清宪章图"
+  >
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span>
+          <span class="zh-only">图 1 · 官方宪章高清矢量重制版 (HD SVG)</span>
+          <span class="en-only">Figure 1 · Official Charter HD Vector Edition (SVG)</span>
+        </span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightbox-zoom-btn">
+            <span class="zh-only">放大</span>
+            <span class="en-only">Zoom</span>
+          </button>
+          <a
+            class="lightbox-btn"
+            href="/images/linear-algebra-shouzhuabing-hd.svg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="zh-only">独立打开</span>
+            <span class="en-only">Open Raw</span>
+          </a>
+          <button
+            type="button"
+            class="lightbox-btn lightbox-close"
+            id="lightbox-close-btn"
+            aria-label="关闭高清预览 / Close"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img
+          id="charter-hd-img"
+          data-src="/images/linear-algebra-shouzhuabing-hd.svg"
+          alt="什么是线性代数九宫格分类图（高清矢量重制版）"
+        />
+      </div>
+
+      <div class="lightbox-caption">
+        <span class="zh-only">形式自由主义（只要能加就行）× 内容自由主义（不必和数学相关）= 手抓饼</span>
+        <span class="en-only">Formal Liberalism (Anything Additive) × Content Liberalism (Need Not Be Math) = Shouzhuabing</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Language toggle
     const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
@@ -1039,5 +1139,52 @@ const bibtexText = `@proceedings{ics2027_dao20_shouzhuabing,
         }
       });
     }
+
+    // HD Charter Lightbox
+    const openHdBtn = document.getElementById('open-charter-hd');
+    const lightbox = document.getElementById('charter-lightbox');
+    const closeHdBtn = document.getElementById('lightbox-close-btn');
+    const zoomBtn = document.getElementById('lightbox-zoom-btn');
+    const stage = document.getElementById('lightbox-stage');
+    const hdImg = document.getElementById('charter-hd-img') as HTMLImageElement | null;
+
+    const openLightbox = () => {
+      if (!lightbox) return;
+      if (hdImg && !hdImg.getAttribute('src') && hdImg.dataset.src) {
+        hdImg.setAttribute('src', hdImg.dataset.src);
+      }
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      if (!lightbox) return;
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      stage?.classList.remove('zoomed');
+      document.body.style.overflow = '';
+    };
+
+    openHdBtn?.addEventListener('click', openLightbox);
+    closeHdBtn?.addEventListener('click', closeLightbox);
+
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    zoomBtn?.addEventListener('click', () => {
+      stage?.classList.toggle('zoomed');
+    });
+
+    hdImg?.addEventListener('click', () => {
+      stage?.classList.toggle('zoomed');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox?.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
   </script>
 </Layout>

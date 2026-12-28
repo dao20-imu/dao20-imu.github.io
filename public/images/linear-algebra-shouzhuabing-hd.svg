@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1480" width="1440" height="1480">
+  <defs>
+    <style>
+      .serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    </style>
+    <linearGradient id="bgPaper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F8F4EA"/>
+    </linearGradient>
+    <linearGradient id="gtmYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6D54A"/>
+      <stop offset="100%" stop-color="#E5B928"/>
+    </linearGradient>
+    <linearGradient id="casinoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A0E38"/>
+      <stop offset="50%" stop-color="#8A1C5B"/>
+      <stop offset="100%" stop-color="#290922"/>
+    </linearGradient>
+    <linearGradient id="lotrGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E2A26"/>
+      <stop offset="100%" stop-color="#061412"/>
+    </linearGradient>
+    <linearGradient id="pancakeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#F5B041"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="tongjiPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6B5CE7"/>
+      <stop offset="100%" stop-color="#4B3EC4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="1480" fill="url(#bgPaper)"/>
+  <rect x="24" y="24" width="1392" height="1432" fill="none" stroke="#C69749" stroke-width="2" opacity="0.45"/>
+
+  <!-- Top Archival Header Tag -->
+  <text x="56" y="66" class="mono" font-size="18" fill="#8A6623" letter-spacing="2.5">ICS 2027 OFFICIAL CHARTER · HD VECTOR RECONSTRUCTION (100% FAITHFUL)</text>
+  <text x="1384" y="66" text-anchor="end" class="mono" font-size="18" fill="#6C7586">IMU · DAO20</text>
+
+  <!-- Main 4x4 Alignment Grid Container -->
+  <g transform="translate(56, 92)">
+    <!-- Outer frame -->
+    <rect x="0" y="0" width="1328" height="900" fill="#FFFFFF" stroke="#2D5A27" stroke-width="5"/>
+
+    <!-- Highlight ICS 2027 Charter Cell (Row 3, Col 3) -->
+    <rect x="996" y="660" width="332" height="240" fill="#FFF8E6"/>
+
+    <!-- Grid Lines -->
+    <!-- Vertical -->
+    <line x1="332" y1="0" x2="332" y2="900" stroke="#2D5A27" stroke-width="4"/>
+    <line x1="664" y1="0" x2="664" y2="900" stroke="#2D5A27" stroke-width="4"/>
+    <line x1="996" y1="0" x2="996" y2="900" stroke="#2D5A27" stroke-width="4"/>
+    <!-- Horizontal -->
+    <line x1="0" y1="180" x2="1328" y2="180" stroke="#2D5A27" stroke-width="4"/>
+    <line x1="0" y1="420" x2="1328" y2="420" stroke="#2D5A27" stroke-width="4"/>
+    <line x1="0" y1="660" x2="1328" y2="660" stroke="#2D5A27" stroke-width="4"/>
+
+    <!-- ================= ROW 0: HEADERS ================= -->
+    <!-- (0,0) Corner Title -->
+    <text x="166" y="78" text-anchor="middle" class="serif" font-size="44" font-weight="700" fill="#141C2B">什么事线</text>
+    <text x="166" y="138" text-anchor="middle" class="serif" font-size="44" font-weight="700" fill="#141C2B">性代数？</text>
+
+    <!-- (0,1) Formal Purist -->
+    <text x="498" y="68" text-anchor="middle" class="serif" font-size="34" font-weight="700" fill="#141C2B">形式纯粹主义</text>
+    <text x="498" y="132" text-anchor="middle" class="serif" font-size="27" font-style="italic" fill="#434D5E">必须是线性的</text>
+
+    <!-- (0,2) Formal Neutral -->
+    <text x="830" y="68" text-anchor="middle" class="serif" font-size="34" font-weight="700" fill="#141C2B">形式中立主义</text>
+    <text x="830" y="132" text-anchor="middle" class="serif" font-size="27" font-style="italic" fill="#434D5E">在一个环上也行</text>
+
+    <!-- (0,3) Formal Rebel -->
+    <text x="1162" y="68" text-anchor="middle" class="serif" font-size="34" font-weight="700" fill="#141C2B">形式自由主义</text>
+    <text x="1162" y="132" text-anchor="middle" class="serif" font-size="27" font-style="italic" fill="#9B2226">只要能加就行</text>
+
+    <!-- ================= ROW 1: CONTENT PURIST ================= -->
+    <text x="166" y="274" text-anchor="middle" class="serif" font-size="33" font-weight="700" fill="#141C2B">内容纯粹主义</text>
+    <text x="166" y="346" text-anchor="middle" class="serif" font-size="25" fill="#434D5E">必须研究代数</text>
+
+    <!-- (1,1) 高等代数 -->
+    <g transform="translate(352, 206)">
+      <rect x="0" y="0" width="128" height="186" rx="3" fill="#F2EFE8" stroke="#B6AFA0" stroke-width="2"/>
+      <rect x="0" y="0" width="128" height="24" fill="#2C6AA0"/>
+      <text x="64" y="17" text-anchor="middle" class="sans" font-size="11" fill="#FFF">北京大学数学系</text>
+      <text x="46" y="82" text-anchor="middle" class="serif" font-size="32" font-weight="700" fill="#1B3A5C">高</text>
+      <text x="46" y="122" text-anchor="middle" class="serif" font-size="32" font-weight="700" fill="#1B3A5C">等</text>
+      <text x="84" y="82" text-anchor="middle" class="serif" font-size="32" font-weight="700" fill="#1B3A5C">代</text>
+      <text x="84" y="122" text-anchor="middle" class="serif" font-size="32" font-weight="700" fill="#1B3A5C">数</text>
+      <text x="64" y="166" text-anchor="middle" class="sans" font-size="11" fill="#666">高等教育出版社</text>
+    </g>
+    <text x="568" y="268" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">高等代</text>
+    <text x="568" y="310" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">数是线</text>
+    <text x="568" y="352" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">性代数</text>
+
+    <!-- (1,2) Commutative Algebra -->
+    <g transform="translate(684, 206)">
+      <rect x="0" y="0" width="128" height="186" rx="3" fill="#8DA88E" stroke="#5E7A60" stroke-width="2"/>
+      <rect x="10" y="16" width="108" height="58" fill="#F7F5EE"/>
+      <text x="64" y="36" text-anchor="middle" class="serif" font-size="11" font-weight="700" fill="#1C3522">Introduction to</text>
+      <text x="64" y="52" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#1C3522">Commutative</text>
+      <text x="64" y="66" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#1C3522">Algebra</text>
+      <text x="64" y="138" text-anchor="middle" class="serif" font-size="11" fill="#142919">M. F. Atiyah</text>
+      <text x="64" y="156" text-anchor="middle" class="serif" font-size="11" fill="#142919">I. G. Macdonald</text>
+    </g>
+    <text x="900" y="268" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">交换代</text>
+    <text x="900" y="310" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">数是线</text>
+    <text x="900" y="352" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">性代数</text>
+
+    <!-- (1,3) Elliptic Curves -->
+    <g transform="translate(1016, 206)">
+      <rect x="0" y="0" width="128" height="186" rx="3" fill="url(#gtmYellow)" stroke="#B7921A" stroke-width="2"/>
+      <text x="64" y="24" text-anchor="middle" class="sans" font-size="9" font-weight="700" fill="#3B2E08">UTM · SPRINGER</text>
+      <text x="64" y="58" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#1B1915">Rational Points</text>
+      <text x="64" y="74" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#1B1915">on Elliptic</text>
+      <text x="64" y="90" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#1B1915">Curves</text>
+      <path d="M 32 146 C 32 122, 56 122, 56 146 C 56 168, 32 168, 32 146 M 70 118 C 70 144, 96 144, 96 168" fill="none" stroke="#1B1915" stroke-width="2.2"/>
+    </g>
+    <text x="1232" y="268" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">椭圆曲</text>
+    <text x="1232" y="310" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">线是线</text>
+    <text x="1232" y="352" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">性代数</text>
+
+    <!-- ================= ROW 2: CONTENT NEUTRAL ================= -->
+    <text x="166" y="514" text-anchor="middle" class="serif" font-size="33" font-weight="700" fill="#141C2B">内容中立主义</text>
+    <text x="166" y="586" text-anchor="middle" class="serif" font-size="25" fill="#434D5E">也可研究其他结构</text>
+
+    <!-- (2,1) 泛函分析 -->
+    <g transform="translate(352, 446)">
+      <rect x="0" y="0" width="128" height="186" rx="3" fill="#1B2A59" stroke="#0F1938" stroke-width="2"/>
+      <text x="64" y="58" text-anchor="middle" class="serif" font-size="19" font-weight="700" fill="#E8EEF8">泛函分析</text>
+      <text x="64" y="80" text-anchor="middle" class="sans" font-size="10" fill="#9BB3DE">Functional Analysis</text>
+      <text x="64" y="152" text-anchor="middle" class="serif" font-size="36" fill="#C69749">Σ</text>
+    </g>
+    <text x="568" y="508" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">泛函分</text>
+    <text x="568" y="550" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">析是线</text>
+    <text x="568" y="592" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">性代数</text>
+
+    <!-- (2,2) GTM 52 Algebraic Geometry -->
+    <g transform="translate(684, 446)">
+      <rect x="0" y="0" width="128" height="186" rx="3" fill="url(#gtmYellow)" stroke="#B7921A" stroke-width="2"/>
+      <text x="64" y="28" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#FFF">Graduate Texts</text>
+      <text x="64" y="42" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#FFF">in Mathematics</text>
+      <rect x="8" y="56" width="112" height="72" fill="#FFFDF5"/>
+      <text x="64" y="76" text-anchor="middle" class="serif" font-size="10" fill="#444">Robin Hartshorne</text>
+      <text x="64" y="100" text-anchor="middle" class="serif" font-size="14" font-weight="700" fill="#141C2B">Algebraic</text>
+      <text x="64" y="118" text-anchor="middle" class="serif" font-size="14" font-weight="700" fill="#141C2B">Geometry</text>
+      <text x="64" y="166" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#3B2E08">GTM 52</text>
+    </g>
+    <text x="900" y="508" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">代数几</text>
+    <text x="900" y="550" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">何是线</text>
+    <text x="900" y="592" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">性代数</text>
+
+    <!-- (2,3) Hatcher Algebraic Topology -->
+    <g transform="translate(1016, 446)">
+      <rect x="0" y="0" width="128" height="186" rx="3" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="2"/>
+      <rect x="0" y="0" width="128" height="44" fill="#2A4D7C"/>
+      <text x="64" y="20" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#FFF">ALGEBRAIC</text>
+      <text x="64" y="35" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#FFF">TOPOLOGY</text>
+      <!-- Torus/Mobius geometric motif -->
+      <circle cx="64" cy="112" r="42" fill="#DCE6F2" stroke="#2A4D7C" stroke-width="2"/>
+      <ellipse cx="64" cy="112" rx="42" ry="18" fill="none" stroke="#2A4D7C" stroke-width="1.5"/>
+      <ellipse cx="64" cy="112" rx="18" ry="42" fill="none" stroke="#2A4D7C" stroke-width="1.5"/>
+      <text x="64" y="174" text-anchor="middle" class="serif" font-size="11" fill="#2A4D7C">Allen Hatcher</text>
+    </g>
+    <text x="1232" y="508" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">代数拓</text>
+    <text x="1232" y="550" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">扑是线</text>
+    <text x="1232" y="592" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">性代数</text>
+
+    <!-- ================= ROW 3: CONTENT REBEL ================= -->
+    <text x="166" y="754" text-anchor="middle" class="serif" font-size="33" font-weight="700" fill="#141C2B">内容自由主义</text>
+    <text x="166" y="826" text-anchor="middle" class="serif" font-size="25" fill="#9B2226">不必和数学相关</text>
+
+    <!-- (3,1) 在线性感发牌 -->
+    <g transform="translate(348, 694)">
+      <rect x="0" y="0" width="154" height="114" rx="6" fill="url(#casinoGrad)" stroke="#EAB308" stroke-width="2.5"/>
+      <text x="77" y="42" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#FDE047">澳门皇家</text>
+      <text x="77" y="70" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="#FFF">在线性感发牌</text>
+      <text x="77" y="96" text-anchor="middle" class="mono" font-size="11" fill="#F9A8D4">♠ ♥ ♣ ♦</text>
+    </g>
+    <text x="580" y="732" text-anchor="middle" class="serif" font-size="27" fill="#141C2B">在线性</text>
+    <text x="580" y="772" text-anchor="middle" class="serif" font-size="27" fill="#141C2B">感发牌</text>
+    <text x="498" y="852" text-anchor="middle" class="serif" font-size="29" fill="#141C2B">也是线性代数</text>
+
+    <!-- (3,2) 指环王 -->
+    <g transform="translate(684, 686)">
+      <rect x="0" y="0" width="146" height="134" rx="5" fill="url(#lotrGrad)" stroke="#C69749" stroke-width="2"/>
+      <circle cx="73" cy="62" r="34" fill="none" stroke="#F6D54A" stroke-width="5"/>
+      <circle cx="73" cy="62" r="28" fill="none" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="73" y="118" text-anchor="middle" class="serif" font-size="13" fill="#F3E4C6" letter-spacing="1">THE ONE RING</text>
+    </g>
+    <text x="912" y="768" text-anchor="middle" class="serif" font-size="30" fill="#141C2B">指环王</text>
+    <text x="830" y="858" text-anchor="middle" class="serif" font-size="29" fill="#141C2B">也是线性代数</text>
+
+    <!-- (3,3) 手抓饼 — ICS 2027 CHARTER QUADRANT -->
+    <rect x="1002" y="666" width="320" height="228" fill="none" stroke="#C69749" stroke-width="3" stroke-dasharray="8 5"/>
+    <g transform="translate(1018, 690)">
+      <rect x="0" y="0" width="152" height="118" rx="10" fill="url(#pancakeGrad)" stroke="#9B2226" stroke-width="3"/>
+      <ellipse cx="76" cy="58" rx="58" ry="38" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+      <text x="76" y="66" text-anchor="middle" class="serif" font-size="30" font-weight="700" fill="#9B2226">手抓饼</text>
+      <text x="76" y="102" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#7C2D12">加蛋 · 加肠 · 啥都能加</text>
+    </g>
+    <text x="1244" y="732" text-anchor="middle" class="serif" font-size="29" font-weight="700" fill="#9B2226">手抓饼</text>
+    <text x="1244" y="774" text-anchor="middle" class="serif" font-size="29" font-weight="700" fill="#9B2226">难道不</text>
+    <text x="1162" y="852" text-anchor="middle" class="serif" font-size="30" font-weight="700" fill="#9B2226">是线性代数吗？</text>
+    <rect x="1018" y="866" width="288" height="24" rx="12" fill="#0B1E3B"/>
+    <text x="1162" y="883" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#F3E4C6">★ ICS 2027 CHARTER QUADRANT ★</text>
+  </g>
+
+  <!-- ================= BOTTOM SECTION: WHAT IS NOT LINEAR ALGEBRA? ================= -->
+  <g transform="translate(56, 1030)">
+    <text x="20" y="190" class="serif" font-size="52" font-weight="700" fill="#141C2B">什么不事线性代数？：</text>
+
+    <!-- Book 1: 线性代数与解析几何（第二版） -->
+    <g transform="translate(595, 20)">
+      <rect x="0" y="0" width="290" height="365" rx="4" fill="#E9ECEF" stroke="#ADB5BD" stroke-width="2.5"/>
+      <rect x="26" y="72" width="4" height="106" fill="#495057"/>
+      <text x="44" y="106" class="sans" font-size="26" font-weight="700" fill="#212529">线性代数与</text>
+      <text x="44" y="140" class="sans" font-size="26" font-weight="700" fill="#212529">解析几何</text>
+      <text x="44" y="172" class="sans" font-size="16" fill="#495057">(第二版)</text>
+      <circle cx="135" cy="272" r="46" fill="none" stroke="#90B494" stroke-width="14" opacity="0.55"/>
+      <circle cx="195" cy="262" r="36" fill="none" stroke="#7A9CC6" stroke-width="12" opacity="0.55"/>
+      <text x="145" y="344" text-anchor="middle" class="sans" font-size="14" fill="#6C757D">高等教育出版社</text>
+    </g>
+
+    <!-- Book 2: 同济工程数学 线性代数 第六版 -->
+    <g transform="translate(965, 20)">
+      <rect x="0" y="0" width="290" height="365" rx="4" fill="#FFFFFF" stroke="#B6AEE6" stroke-width="2.5"/>
+      <rect x="0" y="72" width="290" height="225" fill="url(#tongjiPurple)"/>
+      <text x="145" y="44" text-anchor="middle" class="sans" font-size="13" fill="#6C757D">“十二五”普通高等教育本科国家级规划教材</text>
+      <text x="145" y="128" text-anchor="middle" class="sans" font-size="22" fill="#E9E5FF" letter-spacing="4">工程数学</text>
+      <text x="145" y="186" text-anchor="middle" class="serif" font-size="44" font-weight="700" fill="#FFFFFF" letter-spacing="2">线性代数</text>
+      <text x="145" y="232" text-anchor="middle" class="sans" font-size="22" fill="#E9E5FF">第六版</text>
+      <text x="145" y="274" text-anchor="middle" class="sans" font-size="15" fill="#DCD6FF">同济大学数学系 编</text>
+      <text x="145" y="340" text-anchor="middle" class="sans" font-size="14" fill="#6C757D">高等教育出版社</text>
+    </g>
+  </g>
+</svg>
