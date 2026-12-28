@@ -1,0 +1,585 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import katex from 'katex';
+
+const talks = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order);
+
+const renderMath = (tex: string, displayMode = true) =>
+  katex.renderToString(tex, {
+    displayMode,
+    throwOnError: false,
+  });
+
+const axiomMath = renderMath(
+  String.raw`\forall\, \tau \in \mathcal{U}_{\mathrm{topics}},\qquad \mathrm{Shouzhuabing} \oplus \tau \in \mathcal{S}_{\mathrm{DAO20}}`
+);
+
+const theoremMath = renderMath(
+  String.raw`\mathrm{Seminar}_{\mathrm{online}} \not\cong \mathrm{Seminar}_{\mathrm{offline}} \quad \text{since} \quad \dim\!\big(\mathrm{Banquet}_{\mathrm{online}}\big) = 0.`
+);
+
+const repoUrl = 'https://github.com/dao20-imu/dao20-imu.github.io';
+const issueSubmitUrl = `${repoUrl}/issues/new?template=talk-submission.yml`;
+
+const bibtexText = `@proceedings{dao20_shouzhuabing_2027,
+  title     = {Proceedings of the 1st DAO20 Shouzhuabing Seminar},
+  subtitle  = {Free Additive Studies: Anything Can Be Added, Need Not Be Mathematical},
+  editor    = {{DAO20 Collective}},
+  school    = {School of Mathematical Sciences, Inner Mongolia University (Class of 2025)},
+  year      = {2027},
+  address   = {Classified Conference Room (Courtesy of Dr. Han) & Online},
+  url       = {https://xn--kpu3fz53n.site},
+  note      = {Official Domain: 手抓饼.site; Motto: As long as it is additive, it belongs.}
+}`;
+---
+
+<Layout>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-meta">
+        <span>DAO20 SEMINAR SERIES</span>
+        <span class="masthead-dot">·</span>
+        <span>VOL. I (2027)</span>
+        <span class="masthead-dot">·</span>
+        <span>手抓饼.SITE</span>
+      </div>
+
+      <div class="masthead-actions">
+        <nav class="nav-links" aria-label="Section navigation">
+          <a href="#axioms">
+            <span class="zh-only">§1 公理</span>
+            <span class="en-only">§1 Axioms</span>
+          </a>
+          <a href="#talks">
+            <span class="zh-only">§2 议题</span>
+            <span class="en-only">§2 Talks</span>
+          </a>
+          <a href="#logistics">
+            <span class="zh-only">§3 会务</span>
+            <span class="en-only">§3 Logistics</span>
+          </a>
+          <a href="#submit">
+            <span class="zh-only">§4 投稿</span>
+            <span class="en-only">§4 Submit</span>
+          </a>
+          <a href="#archive">
+            <span class="zh-only">§5 归档</span>
+            <span class="en-only">§5 Archive</span>
+          </a>
+        </nav>
+
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN (国际化)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="manuscript">
+    <!-- LaTeX \maketitle block -->
+    <header class="paper-header">
+      <div class="seal-stamp" aria-hidden="true">
+        <span>DAO20 · IMU</span>
+        <strong>自由可加</strong>
+        <span>FREE ADDITIVE</span>
+      </div>
+
+      <div class="paper-preprint-id">
+        DAO20-SEM-2027-01 &nbsp;|&nbsp; IMU MATH &amp; PHYSICS '21 &nbsp;|&nbsp; OPEN CALL FOR TOPPINGS
+      </div>
+
+      <h1 class="paper-title">
+        <span class="zh-only">第一届手抓饼民间学术讨论班</span>
+        <span class="en-only">The 1st DAO20 Shouzhuabing Seminar</span>
+      </h1>
+
+      <p class="paper-subtitle">
+        <span class="zh-only">只要能加就行，不必和数学相关 — 见见面、聊聊天、顺便吃顿饭</span>
+        <span class="en-only">An Independent Seminar on Free Additive Studies — Meet Up, Share Perspectives, and Dine Together</span>
+      </p>
+
+      <p class="paper-authors">
+        <span class="zh-only">DAO20 民间学术共同体（内蒙古大学 2021 级 – 2025 届数理基础科学班）</span>
+        <span class="en-only">DAO20 Collective (Class of 2025, Mathematics &amp; Physics Fundamental Science)</span>
+      </p>
+
+      <p class="paper-affiliation">
+        <span class="zh-only">内蒙古大学 · 数学科学学院 · 校友自发学术与聚会组织</span>
+        <span class="en-only">School of Mathematical Sciences, Inner Mongolia University · Grassroots Alumni Initiative</span>
+      </p>
+
+      <div class="paper-meta-pills">
+        <span class="meta-pill">
+          <span class="zh-only">届次：第一届（筹备中）</span>
+          <span class="en-only">Edition: Vol. I (In Preparation)</span>
+        </span>
+        <span class="meta-pill">
+          <span class="zh-only">时间：2027 · 择吉日</span>
+          <span class="en-only">Date: 2027 · TBA</span>
+        </span>
+        <span class="meta-pill accent">
+          <span class="zh-only">官方域名：手抓饼.site</span>
+          <span class="en-only">Domain: 手抓饼.site (xn--kpu3fz53n.site)</span>
+        </span>
+      </div>
+
+      <div class="abstract-box">
+        <h2 class="abstract-title">
+          <span class="zh-only">摘 要</span>
+          <span class="en-only">Abstract</span>
+        </h2>
+        <p class="zh-only">
+          <strong>手抓饼民间学术讨论班（DAO20 Shouzhuabing Seminar）</strong>由内蒙古大学数学科学学院 2021 级数理基础科学专业同班同学发起。毕业之后大家奔赴科研、教学与各行各业，本讨论班旨在提供一个完全零门槛、无 KPI、高自由度的交流场域：听听彼此思考问题的角度。你可以科普偏微分方程、分享竞赛教学心得，也可以讲讲将军秘史或现场来一盘象棋。线下面基与会后干饭为最高优先级，同时提供线上接入与录屏归档。
+        </p>
+        <p class="en-only">
+          The <strong>DAO20 Shouzhuabing Seminar</strong> is an independent, grassroots academic and social seminar founded by the Class of 2025 in Mathematics &amp; Physics Fundamental Science at Inner Mongolia University. As alumni diverge across research, teaching, and industry, this seminar offers a zero-pressure forum to hear how old friends think. Topics span PDEs, Olympiad pedagogy, Chinese chess, and unofficial historical chronicles alike. In-person reunion and post-talk dining remain strictly prioritized, with hybrid streaming and archival recordings available for remote attendees.
+        </p>
+      </div>
+    </header>
+
+    <!-- §1 Introduction & Axiomatic Foundation -->
+    <section id="axioms" class="paper-section">
+      <h2 class="section-heading">
+        <span class="section-num">§1.</span>
+        <span class="zh-only">缘起与公理体系</span>
+        <span class="en-only">Introduction &amp; Axiomatic Foundation</span>
+      </h2>
+
+      <p class="zh-only">
+        为什么一个由数理基础科学班发起的讨论班，要顶着<strong>“手抓饼”</strong>这样一个极富街头烟火气的名字？这并非草率决定，而是源自广为流传的“线性代数分类学九宫格”（见图 1）：当我们在形式上坚持<strong>形式自由主义（只要能加就行）</strong>，并在内容上坚持<strong>内容自由主义（不必和数学相关）</strong>时，唯一的极大元正是<strong>手抓饼</strong>——加蛋、加肠、加生菜、加培根，什么都能往里加。
+      </p>
+      <p class="en-only">
+        Why does an academic seminar launched by math and physics graduates carry the street-food moniker <strong>“Shouzhuabing”</strong> (Chinese flaky scallion pancake)? Far from arbitrary, the name derives rigorously from the canonical <em>Linear Algebra Alignment Chart</em> (Figure 1). Combining <strong>Formal Liberalism</strong> (<em>as long as addition is defined</em>) with <strong>Content Liberalism</strong> (<em>need not concern mathematics</em>) yields a unique maximal element: the Shouzhuabing—into which eggs, sausages, lettuce, or any talk topic may be freely added.
+      </p>
+
+      <div class="env-box">
+        <div class="env-header">
+          <span class="env-tag">
+            <span class="zh-only">公理 1.1</span>
+            <span class="en-only">Axiom 1.1</span>
+          </span>
+          <span class="zh-only">（手抓饼公理 / 自由可加性）</span>
+          <span class="en-only"> (Axiom of Shouzhuabing / Free Additivity)</span>
+        </div>
+        <div class="env-math" set:html={axiomMath} />
+        <p class="env-proof">
+          <span class="zh-only">对宇宙中任意议题 τ，只要报告人想讲、能往里加，即可合法纳入 DAO20 讨论班议程，不要求 τ 属于数学或物理学范畴。</span>
+          <span class="en-only">For any topic τ in the universe of discourse, if a speaker wishes to add it, it forms a valid session of the DAO20 Seminar—regardless of whether τ resides in Mathematics.</span>
+        </p>
+      </div>
+
+      <div class="env-box theorem">
+        <div class="env-header">
+          <span class="env-tag">
+            <span class="zh-only">定理 1.2</span>
+            <span class="en-only">Theorem 1.2</span>
+          </span>
+          <span class="zh-only">（线下不可替代定理）</span>
+          <span class="en-only"> (Non-Isomorphism of Online Dining)</span>
+        </div>
+        <div class="env-math" set:html={theoremMath} />
+        <p class="env-proof">
+          <span>
+            <em class="zh-only">证明：</em>
+            <em class="en-only">Proof: </em>
+            <span class="zh-only">显见——线上吃不了饭。故在条件允许时，本讨论班原则上优先线下举办，线上通道作为无法到场同学的补偿态射。</span>
+            <span class="en-only">Trivial—one cannot share dinner over a video call. Hence physical gathering is canonically preferred, with online streaming serving as a fallback morphism.</span>
+          </span>
+          <span class="qed">∎</span>
+        </p>
+      </div>
+
+      <figure class="paper-figure">
+        <img
+          src="/images/linear-algebra-shouzhuabing.jpg"
+          alt="什么是线性代数九宫格分类图：手抓饼难道不是线性代数吗"
+          loading="lazy"
+        />
+        <figcaption>
+          <span class="zh-only">
+            <strong>图 1.</strong> 线性代数九宫格分类学与本讨论班之理论基石。右下角象限精准刻画了本讨论班的办会精神：形式自由主义（只要能加就行）× 内容自由主义（不必和数学相关）= 手抓饼。
+          </span>
+          <span class="en-only">
+            <strong>Figure 1.</strong> Taxonomic alignment chart of Linear Algebra and the axiomatic foundation of this seminar. The bottom-right quadrant defines our charter: Formal Liberalism (<em>just add anything</em>) × Content Liberalism (<em>need not be math</em>) = Shouzhuabing.
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- §2 Call for Talks -->
+    <section id="talks" class="paper-section">
+      <h2 class="section-heading">
+        <span class="section-num">§2.</span>
+        <span class="zh-only">第一届议题征集与拟定方向</span>
+        <span class="en-only">Call for Talks &amp; Preliminary Program</span>
+      </h2>
+
+      <p class="zh-only">
+        以下为群内首次构想中涌现的拟定方向（由仓库 <code class="inline-code">src/content/talks/</code> 下的 Markdown 文件自动生成，原生支持 LaTeX 公式）。所有议题均处于开放征集状态，欢迎认领或新增全新赛道。
+      </p>
+      <p class="en-only">
+        Below are preliminary directions surfaced during our founding discussion (auto-generated from Markdown files in <code class="inline-code">src/content/talks/</code> with native KaTeX rendering). All slots remain open—claim an existing idea or pitch a brand-new topping.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter talks by track">
+        <button type="button" class="filter-btn active" data-filter="all">
+          <span class="zh-only">全部赛道 ({talks.length})</span>
+          <span class="en-only">All Tracks ({talks.length})</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="math">
+          <span class="zh-only">数学与物理</span>
+          <span class="en-only">Math &amp; Physics</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="pedagogy">
+          <span class="zh-only">竞赛与教学</span>
+          <span class="en-only">Pedagogy</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="games">
+          <span class="zh-only">博弈与棋类</span>
+          <span class="en-only">Board Games</span>
+        </button>
+        <button type="button" class="filter-btn" data-filter="liberal">
+          <span class="zh-only">内容自由主义</span>
+          <span class="en-only">Content Liberalism</span>
+        </button>
+      </div>
+
+      <div class="talks-list">
+        {
+          talks.map((talk) => (
+            <article class="talk-card" data-track={talk.data.track}>
+              <div class="talk-meta">
+                <div class="talk-meta-left">
+                  <span class="talk-code">{talk.data.code}</span>
+                  <span class="talk-track" data-track={talk.data.track}>
+                    <span class="zh-only">{talk.data.trackLabelZh}</span>
+                    <span class="en-only">{talk.data.trackLabelEn}</span>
+                  </span>
+                </div>
+                <span class="talk-status">
+                  <span class="zh-only">状态：{talk.data.statusZh}</span>
+                  <span class="en-only">Status: {talk.data.statusEn}</span>
+                </span>
+              </div>
+
+              <h3 class="talk-title">
+                <span class="zh-only">{talk.data.titleZh}</span>
+                <span class="en-only">{talk.data.titleEn}</span>
+              </h3>
+
+              <p class="talk-speaker">
+                <span class="zh-only">主讲人：{talk.data.speakerZh}</span>
+                <span class="en-only">Speaker: {talk.data.speakerEn}</span>
+              </p>
+
+              <p class="talk-abstract">
+                <span class="zh-only">{talk.data.abstractZh}</span>
+                <span class="en-only">{talk.data.abstractEn}</span>
+              </p>
+
+              {talk.data.formula && (
+                <div class="talk-formula" set:html={renderMath(talk.data.formula, false)} />
+              )}
+            </article>
+          ))
+        }
+
+        <div class="open-slot-card">
+          <div class="open-slot-text">
+            <h3>
+              <span class="zh-only">TALK-∞ · 虚位以待：给你的手抓饼加点料</span>
+              <span class="en-only">TALK-∞ · Open Slot: Add Your Own Topping</span>
+            </h3>
+            <p class="zh-only">
+              无论你是想科普科研课题、分享行业见闻、讲一场硬核影评，还是纯粹想带大家打牌下棋，都可以直接提交议题。
+            </p>
+            <p class="en-only">
+              Whether it is a research primer, industry war story, film critique, or an excuse to play chess, submit your proposal directly.
+            </p>
+          </div>
+          <a class="btn btn-seal" href={issueSubmitUrl} target="_blank" rel="noopener noreferrer">
+            <span class="zh-only">提交议题 (GitHub Issue)</span>
+            <span class="en-only">Submit a Talk</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- §3 Logistics, Venue & Banquet -->
+    <section id="logistics" class="paper-section">
+      <h2 class="section-heading">
+        <span class="section-num">§3.</span>
+        <span class="zh-only">会务安排、场地与晚宴</span>
+        <span class="en-only">Logistics, Venue &amp; Banquet</span>
+      </h2>
+
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>
+              <span class="zh-only">项目</span>
+              <span class="en-only">Item</span>
+            </th>
+            <th>
+              <span class="zh-only">当前规划与说明</span>
+              <span class="en-only">Current Plan &amp; Remarks</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="zh-only">举办时间</span>
+              <span class="en-only">Schedule</span>
+            </td>
+            <td>
+              <span class="zh-only">拟定于 <strong>2027 年</strong>（具体日期视大家假期与出差档期群内投票决定）。</span>
+              <span class="en-only">Tentatively <strong>2027</strong> (exact dates to be determined via group poll around holidays).</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="zh-only">线下会场</span>
+              <span class="en-only">Physical Venue</span>
+            </td>
+            <td>
+              <span class="zh-only"><strong>神秘内部会议室</strong>（特别鸣谢韩博提供场地可行性方案；具体坐标将于会前内部通知）。</span>
+              <span class="en-only"><strong>Classified Conference Room</strong> (special thanks to Dr. Han for securing venue feasibility; exact coordinates distributed privately).</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="zh-only">线上通道与录屏</span>
+              <span class="en-only">Hybrid &amp; Archive</span>
+            </td>
+            <td>
+              <span class="zh-only">同步开启线上会议方便异地同学接入；经报告人同意后全程录屏，会后上传视频平台（私密或公开）并在本站归档链接。</span>
+              <span class="en-only">Live online stream for remote classmates; sessions recorded with speaker consent and archived via external video links on this site.</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="zh-only">食宿与晚宴</span>
+              <span class="en-only">Banquet &amp; Lodging</span>
+            </td>
+            <td>
+              <span class="zh-only">遵循<strong>定理 1.2</strong>，会后聚餐为讨论班核心议程；已有热心同学立下“努力包食宿”的豪言壮语，详情持续更新中。</span>
+              <span class="en-only">Per <strong>Theorem 1.2</strong>, post-seminar dining is mandatory in spirit; accommodation sponsorship is ambitiously under active fundraising by generous alumni.</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="zh-only">注册费用</span>
+              <span class="en-only">Registration Fee</span>
+            </td>
+            <td>
+              <span class="zh-only"><strong>¥ 0.00</strong>（谢绝商业赞助，欢迎自带好胃口、象棋盘与陈年八卦）。</span>
+              <span class="en-only"><strong>0 CNY</strong> (Bring an open mind, an appetite, and optionally a Xiangqi board).</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- §4 Participation & Submission -->
+    <section id="submit" class="paper-section">
+      <h2 class="section-heading">
+        <span class="section-num">§4.</span>
+        <span class="zh-only">参与方式与共建指南</span>
+        <span class="en-only">Participation &amp; Contribution</span>
+      </h2>
+
+      <p class="zh-only">
+        本网站完全由静态页面驱动并托管于 <strong>DAO20-IMU</strong> GitHub 组织下，无后端、零维护成本，面向全班同学开放协作：
+      </p>
+      <p class="en-only">
+        This site is fully static and hosted under the <strong>DAO20-IMU</strong> GitHub Organization—zero server overhead, open to every classmate for collaboration:
+      </p>
+
+      <div class="two-col">
+        <div class="info-panel">
+          <h3>
+            <span class="zh-only">方式 A：一键投稿（推荐）</span>
+            <span class="en-only">Track A: Issue Form (Recommended)</span>
+          </h3>
+          <p class="zh-only">
+            点击下方按钮填写结构化 GitHub Issue 表单（或在班级群里直接喊一声），写上你的题目、分类和几句话摘要，维护者会帮你录入官网日程。
+          </p>
+          <p class="en-only">
+            Fill out our structured GitHub Issue template (or simply shout in the class chat) with your title, track, and brief abstract.
+          </p>
+          <a class="btn" href={issueSubmitUrl} target="_blank" rel="noopener noreferrer">
+            <span class="zh-only">打开投稿表单</span>
+            <span class="en-only">Open Talk Form</span>
+          </a>
+        </div>
+
+        <div class="info-panel">
+          <h3>
+            <span class="zh-only">方式 B：极客通道（Pull Request）</span>
+            <span class="en-only">Track B: Direct Pull Request</span>
+          </h3>
+          <p class="zh-only">
+            在仓库的 <code class="inline-code">src/content/talks/</code> 目录下新建一个 <code class="inline-code">.md</code> 文件，填入双语标题、摘要与可选 LaTeX 公式，合并 PR 后 GitHub Actions 将在 1 分钟内自动重新部署官网。
+          </p>
+          <p class="en-only">
+            Add a new <code class="inline-code">.md</code> file under <code class="inline-code">src/content/talks/</code> with your frontmatter and optional LaTeX formula. Merging triggers automatic deployment via GitHub Actions.
+          </p>
+          <a class="btn btn-outline" href={repoUrl} target="_blank" rel="noopener noreferrer">
+            <span class="zh-only">访问 GitHub 仓库</span>
+            <span class="en-only">View Repository</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- §5 Proceedings Archive & BibTeX -->
+    <section id="archive" class="paper-section">
+      <h2 class="section-heading">
+        <span class="section-num">§5.</span>
+        <span class="zh-only">会议文集归档与学术引用</span>
+        <span class="en-only">Proceedings Archive &amp; Citation</span>
+      </h2>
+
+      <p class="zh-only">
+        每届讨论班结束后，所有公开授权的幻灯片（PDF）、讲义笔记与录屏外链将按届次永久留档于此。<strong>第一卷（Vol. I · 2027）</strong>目前正在征集讲者与筹备中。如果你打算在论文致谢或朋友圈里一本正经地引用本讨论班，可使用下方标准 BibTeX 条目：
+      </p>
+      <p class="en-only">
+        Following each edition, all cleared slides (PDF), lecture notes, and recording links will be permanently archived by volume. <strong>Vol. I (2027)</strong> is currently in preparation. To formally cite this seminar in your acknowledgments or group chat, use the canonical BibTeX entry below:
+      </p>
+
+      <div class="bibtex-wrap">
+        <div class="bibtex-bar">
+          <span>BibTeX · DAO20-SEM-2027-01</span>
+          <button type="button" class="copy-btn" id="copy-bibtex-btn">
+            <span class="zh-only">复制 BibTeX</span>
+            <span class="en-only">Copy BibTeX</span>
+          </button>
+        </div>
+        <pre class="bibtex-pre" id="bibtex-source">{bibtexText}</pre>
+      </div>
+
+      <!-- Appendix A: Archival Minutes -->
+      <details class="appendix-details">
+        <summary>
+          <span class="zh-only">附录 A：建会原始档案节选（第一届筹备群聊史料）</span>
+          <span class="en-only">Appendix A: Archival Transcript of the Founding Council</span>
+        </summary>
+        <div class="transcript-body">
+          <p class="zh-only">
+            以下为 2026 年底班级群内促成本讨论班与 <code class="inline-code">手抓饼.site</code> 诞生的关键原始记录节选：
+          </p>
+          <p class="en-only">
+            Selected primary-source excerpts from the late-2026 class chat that catalyzed both the seminar and the immediate purchase of <code class="inline-code">手抓饼.site</code>:
+          </p>
+          <ul class="transcript-list">
+            <li>
+              <span class="transcript-tag">[ORIGIN]</span>
+              <span class="zh-only">“啥时候咱开个讨论班啊，想听听你们思考问题的角度；搞 PDE 就给大家科普一下 PDE，当老师可以跟大家讲讲竞赛，下下象棋也行，反正就是见见面聊聊天。”</span>
+              <span class="en-only">“When are we starting a seminar? Want to hear how you all think—PDE folks can explain PDEs, teachers can talk Olympiads, or we can just play chess and catch up.”</span>
+            </li>
+            <li>
+              <span class="transcript-tag">[LOGISTICS]</span>
+              <span class="zh-only">“民办学术会议这一块，可以弄个网站，录点像，来不了的也可以线上……尽量还是线下吧，线上吃不了饭。可以偷偷用我们这的会议室。”</span>
+              <span class="en-only">“Grassroots academic conference mode: let’s make a website, record talks, offer online links... still prefer in-person though, you can’t eat dinner online. We can sneak into our conference room.”</span>
+            </li>
+            <li>
+              <span class="transcript-tag">[CHARTER]</span>
+              <span class="zh-only">“叫手抓饼（……大家也可以构想一下要讲什么，想讲啥讲啥，不数学也行，讲将军秘史都行（那就‘手抓饼.site’了！”</span>
+              <span class="en-only">“Call it Shouzhuabing... Pitch whatever you want, need not be math, even unofficial chronicles of the General! Then ‘手抓饼.site’ it is!”</span>
+            </li>
+            <li>
+              <span class="transcript-tag">[I18N]</span>
+              <span class="zh-only">“为什么是中文？必须整洋文，走向国际化！——买完了，明年再说吧。”</span>
+              <span class="en-only">“Why is it in Chinese? Must go English, go international! —Domain purchased, see you next year.”</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <footer class="paper-footer">
+      <div>
+        <div>
+          <strong class="zh-only">DAO20 手抓饼民间学术讨论班</strong>
+          <strong class="en-only">DAO20 Shouzhuabing Seminar</strong>
+        </div>
+        <div>
+          <span class="zh-only">内蒙古大学数学科学学院 · 2021 级 – 2025 届数理基础科学专业</span>
+          <span class="en-only">School of Mathematical Sciences, Inner Mongolia University · Class of 2025</span>
+        </div>
+      </div>
+      <div class="footer-mono">
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer">github.com/dao20-imu</a>
+        &nbsp;·&nbsp;
+        <span>手抓饼.site</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Language switch
+    const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
+    const applyLang = (lang: string) => {
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+      langButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.setLang === lang ? 'true' : 'false');
+      });
+      try {
+        localStorage.setItem('dao20-lang', lang);
+      } catch {}
+    };
+
+    const currentLang = document.documentElement.getAttribute('data-lang') || 'zh';
+    applyLang(currentLang);
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.setLang) applyLang(btn.dataset.setLang);
+      });
+    });
+
+    // Track filter
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const talkCards = document.querySelectorAll<HTMLElement>('.talk-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter || 'all';
+        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        talkCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.track === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Copy BibTeX
+    const copyBtn = document.getElementById('copy-bibtex-btn');
+    const bibtexEl = document.getElementById('bibtex-source');
+    if (copyBtn && bibtexEl) {
+      copyBtn.addEventListener('click', async () => {
+        const text = bibtexEl.textContent || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML =
+            '<span class="zh-only">已复制 ✓</span><span class="en-only">Copied ✓</span>';
+          setTimeout(() => {
+            copyBtn.innerHTML = original;
+          }, 1800);
+        } catch {
+          // Fallback selection
+          const range = document.createRange();
+          range.selectNodeContents(bibtexEl);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        }
+      });
+    }
+  </script>
+</Layout>

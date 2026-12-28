@@ -1,0 +1,17 @@
+{
+  "name": "dao20-shouzhuabing-seminar",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "DAO20 手抓饼民间学术讨论班官网 — 内蒙古大学 2021 级数理基础科学",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "katex": "^0.16.22",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  }
+}

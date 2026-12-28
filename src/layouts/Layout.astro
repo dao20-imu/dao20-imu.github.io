@@ -1,0 +1,39 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/academic.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '手抓饼民间学术讨论班 · The DAO20 Shouzhuabing Seminar',
+  description = '内蒙古大学 2021 级数理基础科学 · DAO20 民间学术讨论班官方网站（只要能加就行，不必和数学相关）',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('dao20-lang');
+          if (saved === 'en' || saved === 'zh') {
+            document.documentElement.setAttribute('data-lang', saved);
+            document.documentElement.setAttribute('lang', saved === 'en' ? 'en' : 'zh-CN');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

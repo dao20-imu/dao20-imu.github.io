@@ -1,0 +1,61 @@
+name: 报告议题投稿 / Submit a Talk
+description: 向 DAO20 手抓饼民间学术讨论班提交一个报告议题（只要能加就行，不必和数学相关）
+title: "[Talk] 报告题目"
+labels: ["talk-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 欢迎给手抓饼加料！
+        遵循 **公理 1.1（手抓饼公理）**：只要能加就行，不必和数学相关。硬核数学、物理科普、教培竞赛、下象棋、历史秘史皆可投稿。
+  - type: input
+    id: speaker
+    attributes:
+      label: 报告人 / Speaker
+      description: 姓名、群昵称或学术代号均可
+      placeholder: 例如：韩博 / 某神秘校友
+    validations:
+      required: true
+  - type: input
+    id: title_zh
+    attributes:
+      label: 中文题目 / Title (Chinese)
+      placeholder: 例如：偏微分方程浅谈：从热传导到几何流
+    validations:
+      required: true
+  - type: input
+    id: title_en
+    attributes:
+      label: 英文题目（可选，走向国际化）/ Title (English, optional)
+      placeholder: 例如：A Gentle Walk Through Partial Differential Equations
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属分类 / Track
+      options:
+        - 数学与物理 / Pure & Applied Math
+        - 竞赛与教学 / Pedagogy & Competitions
+        - 博弈与棋类 / Board & Mind Games
+        - 内容自由主义（非数学赛道）/ Content Liberalism (Non-Math)
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: 参会形式 / Format
+      options:
+        - 线下报告（优先，顺便干饭）/ In-Person (With Banquet)
+        - 线上连线 / Online Stream
+        - 待定 / TBD
+    validations:
+      required: true
+  - type: textarea
+    id: abstract
+    attributes:
+      label: 报告摘要 / Abstract
+      description: 支持 Markdown 和 LaTeX 公式（如 $u_t - \Delta u = 0$），写两三句话或一整段都行
+      placeholder: 简单介绍一下你想分享什么角度的问题……
+    validations:
+      required: true
